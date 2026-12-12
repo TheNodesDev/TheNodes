@@ -69,6 +69,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Removed
 - The five-second plugin dispatch timeout and its `plugin_dispatch_timeout` event. TheNodes imposes no time limit on plugin dispatch, prompts, startup, or shutdown; hosts apply their own through shutdown and escalation.
+- The unused `futures` dependency. `base16ct` and `once_cell` were replaced by `hex` and `std::sync::OnceLock`. `env_logger` and `pem` are now dev-dependencies; `env_logger` stays in `Cargo.lock` because generated CAL and custom-host apps use it.
 
 ### Fixed
 - Noise over TCP no longer stalls or duplicates data under backpressure. A partially written frame made the writer return `Pending` without a wakeup, so the connection's writer could hang for good, and a write retried after `Pending` sent its frame twice; flushing did not write the buffered frame. The reader no longer reports end of stream for a frame with an empty payload, and a stream that ends inside a frame is an `UnexpectedEof` error.
@@ -104,6 +105,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Upgraded the direct `rustls-webpki` dependency to 0.103.16 with an explicit `ring` backend. CA-chain validation now rejects any path containing one of the known compromised eMudhra public keys, with chain reason `certificate-distrusted`, and the self-signed override does not apply to such keys. Trust-policy defaults are unchanged, but a configured trust anchor carrying one of these keys now causes every path through it to be rejected.
 - Removed the unused `webpki-roots` dependency. TheNodes uses application-configured CA trust anchors rather than the bundled root store.
 - `rustls` 0.22 still depends on `rustls-webpki` 0.102 for TLS handshake signature verification; TheNodes certificate path validation uses the upgraded direct dependency.
+- `Cargo.lock` now locks `anyhow` 1.0.105, `bytes` 1.12.2 and `rand` 0.8.8 and 0.9.5, for RUSTSEC-2026-0190, RUSTSEC-2026-0007 and RUSTSEC-2026-0097. `time` stays at 0.3.44: the fix for RUSTSEC-2026-0009 requires Rust 1.88, and the advisory concerns RFC 2822 parsing, which neither TheNodes nor its dependencies use.
 
 ## [0.4.0] - 2026-09-07
 

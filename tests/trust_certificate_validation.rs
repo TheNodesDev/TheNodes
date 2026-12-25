@@ -716,6 +716,11 @@ fn startup_refuses_crl_directories_that_would_protect_nothing() {
     assert!(check_revocation_config(&ca_config(current.path(), true))
         .unwrap()
         .is_empty());
+    // The backend name is matched ignoring ASCII case and surrounding
+    // whitespace, as the config parser and make_secure_channel match it.
+    let mut upper_case = ca_config(current.path(), true);
+    upper_case.encryption.as_mut().unwrap().backend = Some(" TLS ".to_string());
+    assert!(check_revocation_config(&upper_case).unwrap().is_empty());
     let warnings = check_revocation_config(&ca_config(outdated.path(), true)).unwrap();
     assert_eq!(warnings.len(), 1, "{warnings:?}");
     assert!(check_revocation_config(&Config::default())

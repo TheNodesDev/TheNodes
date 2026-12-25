@@ -322,7 +322,13 @@ pub fn check_revocation_config(config: &crate::config::Config) -> Result<Vec<Str
     if dirs.is_empty() {
         return Ok(Vec::new());
     }
-    let tls = encryption.enabled && encryption.backend.as_deref().unwrap_or("tls") == "tls";
+    // Matched like make_secure_channel does: ignoring ASCII case and
+    // surrounding whitespace, with TLS as the default.
+    let tls = encryption.enabled
+        && encryption
+            .backend
+            .as_deref()
+            .is_none_or(|backend| backend.trim().eq_ignore_ascii_case("tls"));
     let ca_chain = tls_config
         .and_then(|tls| tls.trust_policy.as_ref())
         .and_then(|policy| policy.enforce_ca_chain)

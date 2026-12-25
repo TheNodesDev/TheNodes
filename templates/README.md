@@ -13,7 +13,7 @@ Use the `generate_app.sh` script to create new applications:
 ## Template Categories
 
 ### Production Templates (`production/`)
-Ready-to-use templates for end-user applications. Generated manifests target TheNodes 0.4.0 and use a path dependency to the current checkout; remove the `path` key to use the published crate alone.
+Ready-to-use templates for end-user applications. Generated manifests target TheNodes 0.5.0 and use a path dependency to the current checkout; remove the `path` key to use the published crate alone.
 
 - **cal-app** - Simple P2P application using TheNodes as library (CAL mode)
 - **nep-plugin** - Plugin for existing TheNodes host (NEP mode, builds a dynamic library: .so/.dylib/.dll)

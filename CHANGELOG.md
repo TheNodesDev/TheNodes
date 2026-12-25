@@ -106,6 +106,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Removed the unused `webpki-roots` dependency. TheNodes uses application-configured CA trust anchors rather than the bundled root store.
 - `rustls` 0.22 still depends on `rustls-webpki` 0.102 for TLS handshake signature verification; TheNodes certificate path validation uses the upgraded direct dependency.
 - `Cargo.lock` now locks `anyhow` 1.0.105, `bytes` 1.12.2 and `rand` 0.8.8 and 0.9.5, for RUSTSEC-2026-0190, RUSTSEC-2026-0007 and RUSTSEC-2026-0097. `time` stays at 0.3.44: the fix for RUSTSEC-2026-0009 requires Rust 1.88, and the advisory concerns RFC 2822 parsing, which neither TheNodes nor its dependencies use.
+- `Cargo.lock` now locks `snow` 0.9.7 and `serde_json` 1.0.157. `snow` 0.9.7 fixes RUSTSEC-2026-0626: after rejecting a handshake message, `snow` did not restore its cipher state, so a forged message could still break a Noise handshake in progress. The fix above that leaves a handshake waiting for the genuine message depends on that state being restored. `serde_json` 1.0.157 fixes RUSTSEC-2026-0650, RUSTSEC-2026-0649 and RUSTSEC-2026-0659. TheNodes does not use `RawValue` or maps with `bool` keys and does not enable the `raw_value` feature, but if an application or plugin built with TheNodes enabled it, a peer could abort the node with a deeply nested JSON frame (RUSTSEC-2026-0650). `serde_json` now formats floats with `zmij` instead of `ryu`.
 
 ## [0.4.0] - 2026-09-07
 

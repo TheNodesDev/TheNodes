@@ -1,14 +1,13 @@
 use crate::events::model::{EventMeta, LogEvent, LogLevel};
 use crate::events::sink::LogSink;
 use crate::plugin_host::runtime::HostServices;
-use once_cell::sync::OnceCell;
 use parking_lot::RwLock;
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 use std::time::SystemTime;
 use tokio::sync::mpsc;
 use uuid::Uuid;
 
-static DISPATCHER: OnceCell<EventDispatcher> = OnceCell::new();
+static DISPATCHER: OnceLock<EventDispatcher> = OnceLock::new();
 
 pub struct EventDispatcher {
     pub tx: mpsc::Sender<LogEvent>,

@@ -1,7 +1,6 @@
 // src/security/trust.rs
 
 use anyhow::{anyhow, Context, Result};
-use base16ct::lower::encode_string;
 use base64::Engine; // for base64 encode()
 use rustls_pemfile::certs;
 use sha2::{Digest, Sha256};
@@ -716,7 +715,7 @@ fn decide_peer_cert_chain_at(
 pub fn sha256_fingerprint_hex(bytes: &[u8]) -> String {
     let mut h = Sha256::new();
     h.update(bytes);
-    encode_string(&h.finalize())
+    hex::encode(h.finalize())
 }
 
 fn encode_certificate_pem(cert: &CertificateDer<'_>) -> String {
